@@ -1,7 +1,6 @@
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 
-// Upstash REST: send the Redis command as a JSON array.
 async function redis(env, ...command) {
   const res = await fetch(env.UPSTASH_REDIS_REST_URL, {
     method: 'POST',
@@ -39,7 +38,6 @@ async function book(request, env) {
 
   await redis(env, 'LPUSH', 'kedy:bookings', JSON.stringify(booking));
 
-  // The booking is already saved, so a Telegram problem is logged and not shown as a failure.
   try {
     const text = `New booking\nService: ${booking.service}\nDate: ${booking.date}\nTime: ${booking.time}\nName: ${booking.name}\nNotes: ${booking.notes || '-'}`;
     const res = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
@@ -71,13 +69,17 @@ async function api(request, env, path) {
   const isPassword = (p) => Boolean(env.ADMIN_PASSWORD) && p === env.ADMIN_PASSWORD;
 
   if (path === '/api/data' && method === 'GET') {
-    let [services, gallery] = await Promise.all([getArray(env, 'kedy:services'), getArray(env, 'kedy:gallery')]);
-    if (!services.length) {
-      services = await loadSeedServices(request, env);
+    const [savedServices, gallery] = await Promise.all([getArray(env, 'kedy:services'), getArray(env, 'kedy:gallery')]);
+    let services = savedServices;
+    const seed = await loadSeedServices(request, env);
+    if (seed.length && savedServices.length <= 1) {
+      services = seed;
     }
     return json({ services, gallery });
   }
+
   if (path === '/api/book' && method === 'POST') return book(request, env);
+
   if (path === '/api/admin/login' && method === 'POST') {
     const body = await request.json().catch(() => null);
     if (!env.ADMIN_PASSWORD) return json({ ok: false, error: 'ADMIN_PASSWORD is not set on the Worker' }, 500);
@@ -92,15 +94,18 @@ async function api(request, env, path) {
       const list = await redis(env, 'LRANGE', 'kedy:bookings', 0, 199);
       return json(list.map((item) => JSON.parse(item)));
     }
+
     if (name === 'services' || name === 'gallery') {
       if (method === 'GET') {
         if (name === 'services') {
           const saved = await getArray(env, 'kedy:services');
-          if (saved.length) return json(saved);
-          return json(await loadSeedServices(request, env));
+          const seed = await loadSeedServices(request, env);
+          if (seed.length && saved.length <= 1) return json(seed);
+          return json(saved);
         }
         return json(await getArray(env, `kedy:${name}`));
       }
+
       if (method === 'POST') {
         const items = await request.json().catch(() => null);
         if (!Array.isArray(items)) return json({ ok: false, error: 'Expected a JSON array' }, 400);
@@ -115,6 +120,7 @@ async function api(request, env, path) {
       }
     }
   }
+
   return json({ ok: false, error: 'Not found' }, 404);
 }
 
@@ -125,7 +131,7 @@ export default {
     try {
       return await api(request, env, pathname);
     } catch (err) {
-      console.error(err.message);
+    console.error(err.message);
       return json({ ok: false, error: 'Server error' }, 500);
     }
   },
