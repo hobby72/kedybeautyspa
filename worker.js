@@ -54,12 +54,27 @@ async function book(request, env) {
   return json({ ok: true });
 }
 
+async function loadSeedServices(request, env) {
+  try {
+    const assetRes = await env.ASSETS.fetch(new Request(new URL('/menu-seed.json', request.url)));
+    if (!assetRes.ok) return [];
+    const seed = await assetRes.json();
+    return Array.isArray(seed) ? seed : (Array.isArray(seed.services) ? seed.services : []);
+  } catch (e) {
+    console.error('Seed read failed', e.message);
+    return [];
+  }
+}
+
 async function api(request, env, path) {
   const method = request.method;
   const isPassword = (p) => Boolean(env.ADMIN_PASSWORD) && p === env.ADMIN_PASSWORD;
 
   if (path === '/api/data' && method === 'GET') {
-    const [services, gallery] = await Promise.all([getArray(env, 'kedy:services'), getArray(env, 'kedy:gallery')]);
+    let [services, gallery] = await Promise.all([getArray(env, 'kedy:services'), getArray(env, 'kedy:gallery')]);
+    if (!services.length) {
+      services = await loadSeedServices(request, env);
+    }
     return json({ services, gallery });
   }
   if (path === '/api/book' && method === 'POST') return book(request, env);
@@ -78,7 +93,14 @@ async function api(request, env, path) {
       return json(list.map((item) => JSON.parse(item)));
     }
     if (name === 'services' || name === 'gallery') {
-      if (method === 'GET') return json(await getArray(env, `kedy:${name}`));
+      if (method === 'GET') {
+        if (name === 'services') {
+          const saved = await getArray(env, 'kedy:services');
+          if (saved.length) return json(saved);
+          return json(await loadSeedServices(request, env));
+        }
+        return json(await getArray(env, `kedy:${name}`));
+      }
       if (method === 'POST') {
         const items = await request.json().catch(() => null);
         if (!Array.isArray(items)) return json({ ok: false, error: 'Expected a JSON array' }, 400);
