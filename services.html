@@ -31,22 +31,35 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}.pad{padding:18px}
 .card img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .muted{color:var(--muted)}.price{color:var(--pink);font-weight:600}
-.desc{white-space:pre-line;margin-top:8px;font-size:.9rem;color:var(--muted);line-height:1.5}
 .between{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
+.svc-card{cursor:pointer;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.svc-card:hover{border-color:var(--pink);transform:translateY(-2px)}
+.svc-card .pad{display:flex;flex-direction:column;flex:1}
+.svc-card h3{margin-bottom:4px}
+.svc-card .more{color:var(--pink);font-size:.8rem;font-weight:600;margin-top:8px}
+.img-placeholder{width:100%;aspect-ratio:4/3;background:linear-gradient(135deg,#1a1a22,#111118);display:grid;place-items:center;color:var(--muted);font-family:var(--serif);font-size:1.8rem}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;background:rgba(12,12,12,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
 nav.tabs a,nav.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:var(--muted);font:500 .68rem var(--sans);cursor:pointer}
 nav.tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav.tabs .on{color:var(--pink)}
 nav.tabs .fab i{display:grid;place-items:center;width:58px;height:58px;margin-top:-30px;border-radius:50%;background:var(--grad);color:#fff;box-shadow:0 6px 22px rgba(255,42,133,.45)}
-.overlay{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.7);display:none;align-items:flex-end;justify-content:center}.overlay.open{display:flex}
-.sheet{background:var(--card);border:1px solid var(--line);border-radius:26px 26px 0 0;width:100%;max-width:520px;max-height:92vh;overflow:auto;padding:22px 20px calc(24px + env(safe-area-inset-bottom))}
+.overlay{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.75);display:none;align-items:flex-end;justify-content:center}.overlay.open{display:flex}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:26px 26px 0 0;width:100%;max-width:560px;max-height:92vh;overflow:auto;padding:0 0 calc(24px + env(safe-area-inset-bottom))}
+.sheet-inner{padding:20px}
+.sheet-hero{width:100%;height:220px;object-fit:cover;display:block}
+.sheet-placeholder{width:100%;height:160px;background:linear-gradient(135deg,#1a1a22,#111118);display:grid;place-items:center;font-family:var(--serif);font-size:2.2rem;color:var(--muted)}
+.sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 20px 0}
+.sheet-head h2{margin:0;font-size:1.5rem}
+.detail-desc{white-space:pre-line;color:var(--muted);margin-top:14px;font-size:.92rem;line-height:1.6}
+.detail-actions{display:flex;gap:10px;margin-top:18px}
+.detail-actions .btn{flex:1}
 label{display:block;font-size:.8rem;color:var(--muted);margin-top:12px}
 input,select,textarea{width:100%;background:#0a0a0a;border:1px solid var(--line);border-radius:12px;color:var(--text);font:400 16px var(--sans);padding:11px 13px;margin-top:4px;color-scheme:dark}
 .radios{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.radios label{margin:0;cursor:pointer}
 .radios input{position:absolute;opacity:0;width:1px}
 .radios span{display:block;border:1px solid var(--line);border-radius:50px;padding:7px 14px;color:var(--text)}
 .radios input:checked+span{background:var(--grad);border-color:transparent}.radios input:focus-visible+span{outline:2px solid #fff}
-@media(min-width:800px){body{padding-bottom:40px}nav.tabs{display:none}.top a.link{display:inline}.top .btn{display:inline-flex}.overlay{align-items:center}.sheet{border-radius:26px}}
+@media(min-width:800px){body{padding-bottom:40px}nav.tabs{display:none}.top a.link{display:inline}.top .btn{display:inline-flex}.overlay{align-items:center}.sheet{border-radius:26px}.sheet-hero{height:260px}}
 </style>
 </head>
 <body>
@@ -57,8 +70,27 @@ input,select,textarea{width:100%;background:#0a0a0a;border:1px solid var(--line)
 <section class="grid" id="list" style="margin-top:18px"><p class="muted">Loading...</p></section>
 </main>
 <nav class="tabs"><a class="" href="/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home</a><a class="on" href="/services.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</a><button class="fab" type="button" data-book><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v15H5zM5 10h14M9 3v4M15 3v4"/></svg></i>Book</button><a class="" href="/gallery.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 16l5-5 4 4 3-3 4 4"/></svg>Gallery</a><a class="" href="/contact.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h4l2 5-3 2a12 12 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 014 5a2 2 0 012-2"/></svg>Contact</a></nav>
+
+<!-- Service detail modal -->
+<div class="overlay" id="detail" role="dialog" aria-modal="true" aria-label="Service details">
+  <div class="sheet">
+    <div class="sheet-head"><h2 id="d-name">Service</h2><button type="button" class="btn ghost small" id="closeDetail">Close</button></div>
+    <div id="d-media"></div>
+    <div class="sheet-inner">
+      <p class="muted" id="d-cat"></p>
+      <p class="price" id="d-price" style="font-size:1.2rem;margin-top:4px"></p>
+      <p class="detail-desc" id="d-desc"></p>
+      <div class="detail-actions">
+        <button class="btn" id="d-book">Book this service</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Booking modal -->
 <div class="overlay" id="sheet" role="dialog" aria-modal="true" aria-label="Book an appointment">
 <form class="sheet" id="bookForm">
+<div class="sheet-inner">
 <div class="between" style="margin:0"><h2 style="margin:0">Book a visit</h2><button type="button" class="btn ghost small" id="closeSheet">Close</button></div>
 <label>Service<select name="service" required></select></label>
 <label>Date<input type="date" name="date" required></label>
@@ -68,18 +100,22 @@ input,select,textarea{width:100%;background:#0a0a0a;border:1px solid var(--line)
 <label>Notes<textarea name="notes" rows="3" maxlength="500"></textarea></label>
 <button class="btn" style="width:100%;margin-top:16px" id="sendBtn">Send booking</button>
 <p class="muted" id="bookMsg" role="status" style="margin-top:10px;font-size:.85rem"></p>
+</div>
 </form></div>
+
 <script>
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let dataPromise;
+let dataPromise, services=[];
 function getData(){
   if(!dataPromise)dataPromise=fetch('/api/data').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
     .then(d=>({services:d.services||[],gallery:d.gallery||[]})).catch(e=>{dataPromise=null;throw e});
   return dataPromise;
 }
 const sheet=$('#sheet'),form=$('#bookForm'),select=form.elements.service,msg=$('#bookMsg');
+const detail=$('#detail');
 async function openSheet(service){
+  detail.classList.remove('open');
   sheet.classList.add('open');msg.textContent='';
   const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());
   form.elements.date.min=d.toISOString().slice(0,10);
@@ -91,12 +127,29 @@ async function openSheet(service){
   select.value=chosen||'';
 }
 const closeSheet=()=>sheet.classList.remove('open');
+const closeDetail=()=>detail.classList.remove('open');
+function openDetail(s){
+  $('#d-name').textContent=s.name;
+  $('#d-cat').textContent=s.category||'';
+  $('#d-price').textContent=s.price||'';
+  $('#d-desc').textContent=s.description||'';
+  $('#d-media').innerHTML=s.image
+    ?'<img class="sheet-hero" src="'+esc(s.image)+'" alt="'+esc(s.name)+'">'
+    :'<div class="sheet-placeholder">'+esc((s.name||'K')[0])+'</div>';
+  $('#d-book').onclick=()=>openSheet(s.name);
+  detail.classList.add('open');
+}
 document.addEventListener('click',e=>{
+  const card=e.target.closest('.svc-card');
+  if(card){openDetail(services[Number(card.dataset.index)]);return;}
   const b=e.target.closest('[data-book]');
-  if(b)openSheet(b.dataset.book);
-  else if(e.target===sheet||e.target.id==='closeSheet')closeSheet();
+  if(b){openSheet(b.dataset.book);return;}
+  if(e.target===sheet||e.target.id==='closeSheet')closeSheet();
+  if(e.target===detail||e.target.id==='closeDetail')closeDetail();
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeSheet();closeDetail();}
+});
 form.addEventListener('submit',async e=>{
   e.preventDefault();
   const body=Object.fromEntries(new FormData(form)),btn=$('#sendBtn');
@@ -117,8 +170,17 @@ form.addEventListener('submit',async e=>{
   }finally{btn.disabled=false}
 });
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js');
-getData().then(({services})=>{
-  $('#list').innerHTML=services.map(s=>'<article class="card">'+(s.image?'<img loading="lazy" src="'+esc(s.image)+'" alt="'+esc(s.name)+'">':'')+'<div class="pad"><h3>'+esc(s.name)+'</h3><p class="muted">'+esc(s.category)+'</p>'+(s.description?'<p class="desc">'+esc(s.description)+'</p>':'')+'<div class="between"><span class="price">'+esc(s.price)+'</span><button class="btn small" data-book="'+esc(s.name)+'">Book</button></div></div></article>').join('')||'<p class="muted">Services coming soon.</p>';
+getData().then(({services:list})=>{
+  services=list;
+  $('#list').innerHTML=services.map((s,i)=>{
+    const media=s.image
+      ?'<img loading="lazy" src="'+esc(s.image)+'" alt="'+esc(s.name)+'">'
+      :'<div class="img-placeholder">'+esc((s.name||'K')[0])+'</div>';
+    return '<article class="card svc-card" data-index="'+i+'">'+media+
+      '<div class="pad"><h3>'+esc(s.name)+'</h3><p class="muted">'+esc(s.category||'')+'</p>'+
+      '<div class="between"><span class="price">'+esc(s.price||'')+'</span></div>'+
+      '<p class="more">Tap to see details →</p></div></article>';
+  }).join('')||'<p class="muted">Services coming soon.</p>';
 }).catch(()=>{$('#list').innerHTML='<p class="muted">Could not load services. Please try again.</p>'});
 </script>
 </body>
