@@ -2,6 +2,9 @@
   "name": "kedybeautyspa",
   "compatibility_date": "2025-01-01",
   "main": "worker.js",
+  "vars": {
+    "UPSTASH_REDIS_REST_URL": "https://smart-rabbit-140456.upstash.io"
+  },
   "assets": {
     "directory": "./",
     "binding": "ASSETS",
