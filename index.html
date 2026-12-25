@@ -38,7 +38,7 @@
       "addressLocality": "Addis Ababa",
       "addressCountry": "ET"
     },
-    "sameAs": ["https://t.me/KedyBeautyAdmin"]
+    "sameAs": ["https://t.me/KedyBeautyAdmin", "https://www.tiktok.com/@kedybeautysalonandspa"]
   }
   </script>
   <link rel="manifest" href="/manifest.json">
@@ -187,9 +187,8 @@
       <div class="container section">
         <p class="eyebrow" style="text-align:center;margin-bottom:18px">Connect with us</p>
         <div class="socials">
-          <a class="social" href="https://www.tiktok.com/@kedybeutysalonandspa" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          <a class="social" href="https://www.tiktok.com/@kedybeautysalonandspa/video/7721063556380101940" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok" style="color:#fff"></i></a>
           <a class="social" href="https://t.me/KedyBeautyAdmin" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa-brands fa-telegram" style="color:#229ED9"></i></a>
-          <a class="social" href="#" data-todo="Instagram" aria-label="Instagram"><i class="fa-brands fa-instagram" style="color:#ee2a7b"></i></a>
           <a class="social" href="https://www.google.com/maps/search/?api=1&query=Palm%20Guest%20House%20Gerji%20Addis%20Ababa" target="_blank" rel="noopener" aria-label="Find us on the map"><i class="fa-solid fa-location-dot" style="color:#4285F4"></i></a>
         </div>
       </div>
@@ -289,6 +288,7 @@
       lang=lang==='en'?'am':'en';
       localStorage.setItem('kedyLang',lang);
       apply();
+      if (typeof window.refreshHomeLang === 'function') window.refreshHomeLang();
     });
     apply();
   })();
