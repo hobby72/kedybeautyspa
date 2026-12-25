@@ -62,10 +62,12 @@ progress{width:100%;margin-top:10px;accent-color:#ff2a85}
 <section id="services" style="margin-top:14px">
 <form id="serviceForm" class="card pad">
 <h3 id="formTitle" style="font-size:1.15rem;margin-bottom:6px">Add Service</h3>
-<label>Name<input name="name" required maxlength="120"></label>
+<label>Name (Amharic / Default)<input name="name" required maxlength="120"></label>
+<label>English Name (optional)<input name="name_en" maxlength="120"></label>
 <label>Category<input name="category" maxlength="60"></label>
 <label>Price<input name="price" maxlength="60"></label>
-<label>Description / Package details<textarea name="description" rows="5" maxlength="4000"></textarea></label>
+<label>Description (Amharic / Default)<textarea name="description" rows="5" maxlength="4000"></textarea></label>
+<label>English Description (optional)<textarea name="description_en" rows="5" maxlength="4000"></textarea></label>
 <label>Image: upload from device<input type="file" id="serviceFile" accept="image/*"></label>
 <label>or paste a Cloudinary URL<input type="url" name="image" pattern="https://res\.cloudinary\.com/.+"></label>
 <div id="imgPreviewWrap" hidden style="margin-top:10px"><img id="imgPreview" style="width:120px;height:90px;object-fit:cover;border-radius:12px" alt=""></div>
@@ -94,8 +96,8 @@ progress{width:100%;margin-top:10px;accent-color:#ff2a85}
 
 <section id="settings" hidden style="margin-top:14px">
 <form id="settingsForm" class="card pad">
-<label>Cloudinary Cloud Name<input name="cloud" required autocomplete="off" autocapitalize="none" spellcheck="false"></label>
-<label>Unsigned Upload Preset<input name="preset" required autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+<label>Cloudinary Cloud Name<input name="cloud" placeholder="zurqqtid" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+<label>Unsigned Upload Preset<input name="preset" placeholder="kedy_unsigned" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
 <button class="btn" style="width:100%;margin-top:14px">Save settings</button>
 <p class="muted" style="margin-top:12px;font-size:.85rem">Saved on this device only. Preset must be <b>Unsigned</b> in Cloudinary.</p>
 </form>
@@ -139,8 +141,7 @@ function change(name,edit){
 
 function upload(file,onProgress){
   return new Promise((resolve,reject)=>{
-    const cloud=stored('kedyCloud'),preset=stored('kedyPreset');
-    if(!cloud||!preset)return reject(new Error('Add Cloud Name and Upload Preset in Settings first.'));
+    const cloud=stored('kedyCloud')||'zurqqtid',preset=stored('kedyPreset')||'kedy_unsigned';
     const form=new FormData();
     form.append('file',file);form.append('upload_preset',preset);form.append('folder','kedy');
     const xhr=new XMLHttpRequest();
@@ -248,6 +249,8 @@ $('#serviceForm').addEventListener('submit',async e=>{
   const f=e.target.elements;
   const item={
     name:f.name.value.trim(),
+    name_en:f.name_en.value.trim(),
+    description_en:f.description_en.value.trim(),
     category:f.category.value.trim(),
     price:f.price.value.trim(),
     description:f.description.value.trim(),
@@ -259,7 +262,7 @@ $('#serviceForm').addEventListener('submit',async e=>{
       await change('services',list=>[...list,item]);
       toast('Service added.');
     }else{
-      await change('services',list=>list.map((s,i)=>i===editingIndex?item:s));
+      await change('services',list=>list.map((s,i)=>i===editingIndex?{...s,...item}:s));
       toast('Service updated.');
     }
     resetForm();
@@ -277,6 +280,8 @@ $('#serviceList').addEventListener('click',async e=>{
     editingIndex=i;
     const f=$('#serviceForm').elements;
     f.name.value=s.name||'';
+    f.name_en.value=s.name_en||'';
+    f.description_en.value=s.description_en||'';
     f.category.value=s.category||'';
     f.price.value=s.price||'';
     f.description.value=s.description||'';
@@ -289,7 +294,7 @@ $('#serviceList').addEventListener('click',async e=>{
   }else if(delBtn){
     const i=Number(delBtn.dataset.del);
     if(!confirm('Delete "'+services[i].name+'"?'))return;
-    try{await change('services',list=>list.filter((_,idx)=>idx!==i));toast('Service deleted.')}
+    try{await change('services',list=>list.filter((_,idx)=>idx!==i));resetForm();toast('Service deleted.')}
     catch(err){toast(err.message)}
   }
 });
