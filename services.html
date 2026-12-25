@@ -124,9 +124,25 @@ let lang=localStorage.getItem('kedyLang')||'en';
 let dataPromise, services=[], currentDetail=null;
 
 function t(key){return (window.KEDY_I18N[lang]&&window.KEDY_I18N[lang][key])||window.KEDY_I18N.en[key]||key}
+// Forgives spacing, punctuation, brackets and Amharic letters that sound the same
+const norm=v=>String(v||'').normalize('NFC').toLowerCase()
+  .replace(/[\u1210-\u1216\u1280-\u1286]/g,c=>String.fromCharCode(0x1200+c.charCodeAt(0)%8))
+  .replace(/[\u1220-\u1226]/g,c=>String.fromCharCode(0x1230+c.charCodeAt(0)%8))
+  .replace(/[\u12D0-\u12D6]/g,c=>String.fromCharCode(0x12A0+c.charCodeAt(0)%8))
+  .replace(/[\u1338-\u133E]/g,c=>String.fromCharCode(0x1340+c.charCodeAt(0)%8))
+  .replace(/[^\p{L}\p{N}]/gu,'');
+const parts=n=>{const m=String(n||'').match(/^([^(]*)\(([^)]*)\)/);return [n,m&&m[1],m&&m[2]].map(norm).filter(Boolean)};
+function findEnglish(name){
+  const list=Object.entries(window.KEDY_SERVICE_EN||{});
+  for(const p of parts(name)){
+    const hit=list.find(([k,v])=>norm(k)===p)||list.find(([k,v])=>parts(k).includes(p)||norm(v.name)===p);
+    if(hit)return hit[1];
+  }
+  return {};
+}
 function translateService(s){
   if(lang==='am')return s;
-  const en=window.KEDY_SERVICE_EN[s.name]||{};
+  const en=findEnglish(s.name);
   return {...s,name:s.name_en||en.name||s.name,category:en.category||s.category,description:s.description_en||en.description||s.description};
 }
 function applyStatic(){
