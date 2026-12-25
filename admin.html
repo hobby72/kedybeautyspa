@@ -161,7 +161,8 @@ function drawServices(){
   $('#serviceList').innerHTML=services.map((s,i)=>{
     const thumb=s.image?'<img src="'+esc(s.image)+'" alt="">':'<div class="thumb-ph">'+esc((s.name||'K')[0])+'</div>';
     return '<article class="card item">'+thumb+
-      '<div class="item-info"><b>'+esc(s.name)+'</b><br><span class="muted">'+esc(s.category||'')+'</span> <span class="price">'+esc(s.price||'')+'</span>'+
+      '<div class="item-info"><b>'+esc(s.name)+'</b>'+(s.name_en?' <span class="muted">/ '+esc(s.name_en)+'</span>':'')+
+      '<br><span class="muted">'+esc(s.category||'')+'</span> <span class="price">'+esc(s.price||'')+'</span>'+
       (s.description?'<div class="item-desc">'+esc(s.description)+'</div>':'')+'</div>'+
       '<button type="button" class="btn ghost small" data-edit="'+i+'">Edit</button>'+
       '<button type="button" class="btn small" data-del="'+i+'">Delete</button></article>';
