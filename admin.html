@@ -108,7 +108,24 @@ progress{width:100%;margin-top:10px;accent-color:#ff2a85}
 <div id="toast" role="status" hidden></div>
 </main>
 
+<script src="/i18n.js"></script>
 <script>
+// Forgives spacing, punctuation, brackets and Amharic letters that sound the same
+const norm=v=>String(v||'').normalize('NFC').toLowerCase()
+  .replace(/[\u1210-\u1216\u1280-\u1286]/g,c=>String.fromCharCode(0x1200+c.charCodeAt(0)%8))
+  .replace(/[\u1220-\u1226]/g,c=>String.fromCharCode(0x1230+c.charCodeAt(0)%8))
+  .replace(/[\u12D0-\u12D6]/g,c=>String.fromCharCode(0x12A0+c.charCodeAt(0)%8))
+  .replace(/[\u1338-\u133E]/g,c=>String.fromCharCode(0x1340+c.charCodeAt(0)%8))
+  .replace(/[^\p{L}\p{N}]/gu,'');
+const parts=n=>{const m=String(n||'').match(/^([^(]*)\(([^)]*)\)/);return [n,m&&m[1],m&&m[2]].map(norm).filter(Boolean)};
+function findEnglish(name){
+  const list=Object.entries(window.KEDY_SERVICE_EN||{});
+  for(const p of parts(name)){
+    const hit=list.find(([k,v])=>norm(k)===p)||list.find(([k,v])=>parts(k).includes(p)||norm(v.name)===p);
+    if(hit)return hit[1];
+  }
+  return {};
+}
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let services=[],gallery=[],editingIndex=null,uploading=false,toastTimer,queue=Promise.resolve();
@@ -161,9 +178,9 @@ function drawServices(){
   $('#serviceList').innerHTML=services.map((s,i)=>{
     const thumb=s.image?'<img src="'+esc(s.image)+'" alt="">':'<div class="thumb-ph">'+esc((s.name||'K')[0])+'</div>';
     return '<article class="card item">'+thumb+
-      '<div class="item-info"><b>'+esc(s.name)+'</b>'+(s.name_en?' <span class="muted">/ '+esc(s.name_en)+'</span>':'')+
-      '<br><span class="muted">'+esc(s.category||'')+'</span> <span class="price">'+esc(s.price||'')+'</span>'+
-      (s.description?'<div class="item-desc">'+esc(s.description)+'</div>':'')+'</div>'+
+      '<div class="item-info"><b>'+esc(s.name)+'</b><br><span class="muted">'+esc(s.category||'')+'</span> <span class="price">'+esc(s.price||'')+'</span>'+
+      (s.description?'<div class="item-desc">'+esc(s.description)+'</div>':'')+
+      (s.description&&!(s.description_en||findEnglish(s.name).description)?'<div class="price url">English description missing</div>':'')+'</div>'+
       '<button type="button" class="btn ghost small" data-edit="'+i+'">Edit</button>'+
       '<button type="button" class="btn small" data-del="'+i+'">Delete</button></article>';
   }).join('')||'<p class="muted" style="margin-top:12px">No services yet.</p>';
@@ -281,8 +298,8 @@ $('#serviceList').addEventListener('click',async e=>{
     editingIndex=i;
     const f=$('#serviceForm').elements;
     f.name.value=s.name||'';
-    f.name_en.value=s.name_en||'';
-    f.description_en.value=s.description_en||'';
+    f.name_en.value=s.name_en||findEnglish(s.name).name||'';
+    f.description_en.value=s.description_en||findEnglish(s.name).description||'';
     f.category.value=s.category||'';
     f.price.value=s.price||'';
     f.description.value=s.description||'';
