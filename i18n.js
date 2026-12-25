@@ -132,3 +132,12 @@ window.KEDY_SERVICE_EN = {
     description: "★ Bridal/full makeup 2500–3000 ETB\n★ Graduation makeup 4000 ETB\n★ VIP graduation makeup 5000–6000 ETB\n★ Wedding makeup 7000–8000 ETB\n★ Photoshoot makeup 3000 ETB"
   }
 };
+
+
+// Alternate spellings saved in the database
+[
+  ["ስታንዳርድ ትሩስ ሞሮኮ", "ስታንዳርድ ትኩስ ሞሮኮ"],
+  ["እስፔሻል እስቴም", "እስፔሻል እስቴሪክስ"],
+  ["ምንጭ", "ምንጭ (Manicure & Pedicure)"],
+  ["የፀጉር ትሪትመንት (Hair Tretment)", "የፀጉር ስራ (Hair Treatment)"]
+].forEach(([alias, key]) => { window.KEDY_SERVICE_EN[alias] = window.KEDY_SERVICE_EN[key]; });
