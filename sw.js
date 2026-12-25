@@ -1,4 +1,4 @@
-const VERSION = 'kedy-v5';
+const VERSION = 'kedy-v6';
 const BASE = 'https://res.cloudinary.com/zurqqtid/image/upload/v1797954151/';
 const IMAGES = [BASE + 'kedy-beauty-banner.webp', BASE + 'kedy-beauty-logo.png'];
 const PRECACHE = ['/index.html', '/services.html', '/gallery.html', '/contact.html', '/about.html',
