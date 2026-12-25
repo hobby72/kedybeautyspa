@@ -27,6 +27,14 @@
   const srcset = (url, ws) => ws.map(w => `${img(url, w)} ${w}w`).join(', ');
   const buzz = (ms = 10) => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) { /* unsupported */ } };
 
+  /* ========= Language ========= */
+  const getLang = () => { try { return localStorage.getItem('kedyLang') || 'en'; } catch (e) { return 'en'; } };
+  function translateService(s) {
+    if (getLang() === 'am') return s;
+    const en = (window.KEDY_SERVICE_EN || {})[s.name] || {};
+    return { ...s, name: s.name_en || en.name || s.name, category: en.category || s.category, description: s.description_en || en.description || s.description };
+  }
+
   /* ========= Toast ========= */
   const toastEl = $('#toast'), toastText = $('#toast-text');
   let toastTimer;
@@ -104,7 +112,8 @@
     </article>`;
   }
 
-  function serviceRow(s) {
+  function serviceRow(raw) {
+    const s = translateService(raw);
     return `
     <article class="card spot row reveal">
       <div class="row-img${s.image ? ' shimmer' : ''}">${photo(s, 360, 'width="136" height="136"')}</div>
@@ -159,6 +168,17 @@
     hydrate();
   }
 
+  function refreshHomeLang() {
+    if (!SERVICES.length) return;
+    const menu = $('#home-menu');
+    if (menu) { menu.innerHTML = SERVICES.slice(0, 3).map(serviceRow).join(''); hydrate(menu); }
+    setupServiceOptions();
+  }
+  window.refreshHomeLang = refreshHomeLang;
+  window.addEventListener('storage', e => { if (e.key === 'kedyLang') refreshHomeLang(); });
+  // Same-tab toggle: this runs after the button's own handler has saved the language.
+  document.addEventListener('click', e => { if (e.target.closest('#langToggle')) refreshHomeLang(); });
+
   async function loadData() {
     try {
       const res = await fetch('/api/data');
@@ -195,7 +215,7 @@
   function setupServiceOptions() {
     const chosen = fService.value;
     fService.innerHTML = `<option value="">${SERVICES.length ? 'Select a service' : 'Services coming soon'}</option>` +
-      SERVICES.map(s => `<option value="${esc(s.name)}">${esc(s.name)}${s.price ? ` (${esc(s.price)})` : ''}</option>`).join('') +
+      SERVICES.map(translateService).map(s => `<option value="${esc(s.name)}">${esc(s.name)}${s.price ? ` (${esc(s.price)})` : ''}</option>`).join('') +
       '<option value="Other / Not sure yet">Other / Not sure yet</option>';
     fService.value = chosen;
   }
