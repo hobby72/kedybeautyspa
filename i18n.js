@@ -29,7 +29,6 @@ window.KEDY_I18N = {
   }
 };
 
-// English titles & descriptions for the seeded Amharic services
 window.KEDY_SERVICE_EN = {
   "ሞሮኮ ባዝ (ተልከሽ ሞሮኮ እስፔሻል)": {
     name: "Moroccan Bath (Tilkish Special)",
