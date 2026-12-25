@@ -1,142 +1,133 @@
-[
-  {
-    "name": "ሞሮኮ ባዝ (ተልከሽ ሞሮኮ እስፔሻል)",
-    "category": "Moroccan Bath",
-    "price": "6000 ETB",
-    "image": "",
-    "description": "★ ተልከሽ ሞሮኮ እስፔሻል\n\nየአገልግሎት ዝርዝር\n• ለሙሉ ሰውነት ፥ እግር መዘፍዘፍ ፣ ፕሮፌሽናል ማሳጅ እና በላስቲክ መጠቅለል\n• ለፀጉር መስራት እና ፀጉር ትሪትመንት\n• ለመስተንግዶ ትኩስ ጁስ\n• ተጨማሪ ስጦታ፦ ጥፍር ቀለም\n\nጥሬ ግብዓቶች (ተፈጥሯዊ ግብዓቶች)\n• መሰረታዊ ግብዓቶች፦ ማር፣ እርጎ እና የሞሮኮ አፈር\n• ለማለስለስ እና ለንፅህና፦ ቀሲል ቡና፣ የሽንብራ ዱቄት እና የሩዝ ግብዓቶች\n• ለጤናማ ቆዳ፦ የጥቁር ዝሙድ\n\nየፊት ትሪትመንት\n• የፊት እስክራብ\n• የቸኮሌት ማስክ"
+window.KEDY_I18N = {
+  en: {
+    home: "Home", menu: "Menu", gallery: "Gallery", contact: "Contact", about: "About",
+    bookNow: "Book Now", bookVisit: "Book a visit", bookService: "Book this service",
+    sendBooking: "Send booking", close: "Close", ourServices: "Our Services",
+    loading: "Loading...", noServices: "Services coming soon.", tapDetails: "Tap to see details →",
+    service: "Service", date: "Date", name: "Name", preferredTime: "Preferred time",
+    morning: "Morning", afternoon: "Afternoon", evening: "Evening", flexible: "Flexible",
+    notes: "Notes", chooseService: "Choose a service", notSure: "Not sure yet",
+    bookSaved: "Booking saved.", openTelegram: "Open Telegram",
+    couldNotSend: "Could not send your booking. Please try again or call 011-639-47-20.",
+    couldNotLoad: "Could not load services. Please try again.",
+    address: "Infront of Gerji police station, Palm guest house 1st floor",
+    call: "Call", directions: "Get directions", telegram: "Telegram"
   },
-  {
-    "name": "እስፔሻል ሞሮኮ",
-    "category": "Moroccan Bath",
-    "price": "5500 ETB",
-    "image": "",
-    "description": "★ እስፔሻል ሞሮኮ\n\nየአገልግሎት ዝርዝር\n• የአካል ክፍሎች፦ እግር መዘፍዘፍ፣ የጎን ቅባት፣ የጎን ትሪትመንት፣ ማሳጅ እና ሰውነትን በላስቲክ መጠቅለል ።\n• ከማስተናገጃ፦ ትኩስ ጁስ ያቀርባል።\n• ተጨማሪ ስጦታ፦ ከሰውነት ነፋ የጥፍር ቀለም።\n\nከሰውነት የምንጠቀማቸው ግብዓቶች የሚከተሉትን ተፈጥሯዊ ውጤቶች በዓዝቅል እንጠቀማለን፦\n• ማር፣ ቀሲል፣ ቡና፣ እጅ፣ እርጎ፣ ጥቁር ከበውድ፣ የሞሮካ ከፍር፣ ሽንብራ እና የርዝ ግብዓቶች።\n\nየፊት ትሪትመንት\nከዚ የፊት እንክብካቤ የሚከተሉትን ያካትታል፦\n• የፊት እስክራብ\n• የቸኮሌት ማስክ"
-  },
-  {
-    "name": "እስፔሻል ፕረሚየም ሞሮኮ",
-    "category": "Moroccan Bath",
-    "price": "5000 ETB",
-    "image": "",
-    "description": "• እገልግሎቶች፦ እግር መዘፍዘፍ፣ የጎን ትሪትመንት፣ ፕሮፌሽናል ማሳጅ፣ ሰውነትን በላስቲክ መጠቅለል እና ትኩስ ጁስ።\n• ከሰውነት የምንጠቀማቸው ግብዓቶች፦ ምርጥ ፍሬ ያካተው ቀሲል፣ ቡና፣ እጅ፣ ጥቁር ከበውድ፣ የሞሮካ ከፍር፣ የሽንብራ ዱቄት እና የርዝ ግብዓቶች።\n• ተጨማሪ፦ ሙሉ የፊት ትሪትመንት እና የሙሉ ሰውነት የላስቲክ መጠቅለል እንክብካቤ ያካትታል።"
-  },
-  {
-    "name": "ደትክስ ሞሮኮ",
-    "category": "Moroccan Bath",
-    "price": "4500 ETB",
-    "image": "",
-    "description": "• እገልግሎቶች፦ እግር መዘፍዘፍ፣ የጎን ትሪትመንት፣ ማሳጅ፣ ሰውነትን በላስቲክ መጠቀል እና ትኩስ ጁስ።\n• ከሰውነት የምንጠቀማቸው ግብዓቶች፦ የሞሮካ ከፍር፣ ቀሲል፣ ቡና፣ እጅ፣ ጥቁር ከበውድ እና የርዝ ግብዓቶች።\n• ተጨማሪ፦ ሙሉ የፊት ትሪትመንት ያካትታል።"
-  },
-  {
-    "name": "ስታንዳርድ ትኩስ ሞሮኮ",
-    "category": "Moroccan Bath",
-    "price": "4000 ETB",
-    "image": "",
-    "description": "• እገልግሎቶች፦ የጎን መስረት፣ ማሳጅ፣ ሰውነትን በላስቲክ መጠቅለል እና ትኩስ ጁስ።\n• ከሰውነት የምንጠቀማቸው ግብዓቶች፦ ቀሲል፣ ቡና፣ እጅ እና የሽንብራ ዱቄት።\n• ተጨማሪ፦ ሙሉ የፊት ትሪትመንት ያካትታል።"
-  },
-  {
-    "name": "እስፕሪንግ ሞሮኮ",
-    "category": "Moroccan Bath",
-    "price": "3500 ETB",
-    "image": "",
-    "description": "• እገልግሎቶች፦ የጎን ትሪትመንት እና ሰውነትን በላስቲክ መጠቅለል ።\n• ከሰውነት የምንጠቀማቸው ግብዓቶች፦ በሽንብራ፣ በርዝ፣ ቡና እና በእጅ የሚሰጥ የሙቀት ሰውነት እንክብካቤ።\n• ተጨማሪ፦ ሙሉ የፊት ትሪትመንት ያካትታል።"
-  },
-  {
-    "name": "ቤዚክ ሞሮኮ",
-    "category": "Moroccan Bath",
-    "price": "3000 ETB",
-    "image": "",
-    "description": "• ከሰውነት የምንጠቀማቸው ግብዓቶች፦ የርዝ፣ የእጅ እና የሽንብራ የሰውነት ትሪትመንት።\n• ተጨማሪ፦ ሙሉ የፊት ትሪትመንት ያካትታል።"
-  },
-  {
-    "name": "ድርሚክ ሞሮኮ",
-    "category": "Moroccan Bath",
-    "price": "2000 ETB",
-    "image": "",
-    "description": "• መደበኛ የፊት እና የሰውነት ትሪትመንት።"
-  },
-  {
-    "name": "ድርሚክ እስቴሪክስ",
-    "category": "Body & Spa",
-    "price": "1200 ETB",
-    "image": "",
-    "description": "★ 1200 ብር"
-  },
-  {
-    "name": "እስፔሻል እስቴሪክስ",
-    "category": "Body & Spa",
-    "price": "1500 ETB",
-    "image": "",
-    "description": "★ የፊት ትሪትመንት ድርሚክ ጋር\nየዋሞና ሳምና ሻውር ጄል ያካትታል።"
-  },
-  {
-    "name": "ሙሉ ሰውነት ማሳጅ (Full Body Massage)",
-    "category": "Massage",
-    "price": "600 - 2000 ETB",
-    "image": "",
-    "description": "★ ዲፕ ማሳጅ 1:30 ሰዓት 2000 ብር\n★ ሲዊዲሽ ማሳጅ 45 ደቂቃ 1500 ብር\n★ ቀካክ ማሳጅ 30 ደቂቃ 1200 ብር\n★ የፊት ማሳጅ 20 ደቂቃ 600 ብር\n★ የጭንቅላት ማሳጅ 40 ደቂቃ 600 ብር\n★ የእግር ማሳጅ 40 ደቂቃ 600 ብር"
-  },
-  {
-    "name": "እጅ መታጠቢያ (Hand Care)",
-    "category": "Hand & Foot",
-    "price": "500 - 700 ETB",
-    "image": "",
-    "description": "★ ድርሚክ 500 ብር\n★ እስፔሻል ድርሚክ ጥፍር ቀለም እና ማሳጅ ያካትታል 700 ብር"
-  },
-  {
-    "name": "እግር መታጠቢያ (Foot Bath)",
-    "category": "Hand & Foot",
-    "price": "800 - 2000 ETB",
-    "image": "",
-    "description": "★ ድርሚክ መታጠቢያ 800 ብር\n★ እስፔሻል መታጠቢያ 1000 ብር\n★ ቢንዲት እስፔሻል መታጠቢያ 1500 ብር\n★ እንድያ ደግ ቢንዲት እስፔሻል መታጠቢያ 2000 ብር\n✦ ቀካክ የእጅ ማሳጅ\n✦ ጁስ\n✦ ማር እና ወተት\n✦ ድርሚክ ጥፍር ቀለም ያካትታል"
-  },
-  {
-    "name": "ምንጭ (Manicure & Pedicure)",
-    "category": "Nails",
-    "price": "150 - 4500 ETB",
-    "image": "",
-    "description": "★ ሙሉ እጅ 1200 ብር\n★ ሙሉ ምንጭ 4500 ብር\n★ ትክክለኛ ምንጭ 2500 ብር\n★ ሙሉ እግር 2000 ብር\n★ ግማሽ እግር 1200 ብር\n★ ብብት ስፋ 500 ብር\n★ ቅንድብ ምንጭ 400 ብር\n★ የካዳሚ ክንፍል 400 ብር\n★ ቅንድብ በቅማቆ 150 ብር\n★ ቅንድብ በንቅ 250 ብር"
-  },
-  {
-    "name": "የጎን ትሪትመንት (Body Scrub & Care)",
-    "category": "Body & Spa",
-    "price": "800 - 2000 ETB",
-    "image": "",
-    "description": "★ የጎን እስቴሪክስ አብካይ ፣ ሙሉ ፣ የጎን ቀባት 800 ብር\n★ እስፔሻል እስቴሪክስ አብካይ፣ ሙሉ፣ ኮክናት ዘይት ፣ የጎን ቀባት ፣ እንቅቃቅ ና ህዳ 1500 ብር\n★ ቢንዲት የጎን እስቴሪክስ የፊት ትሪትመንት ፣ የጭንቅላት ማሳጅ (25 ደቂቃ) የምንጠቀማቸው ግብዓቶች የኩካቶት ዘይት ከበ በንቅና እርጎ፣ እንቅቃቅ ፣ ዘይት ፣ አብካይ ፣ ሙሉ ፣ የጎን ቀባት 2000 ብር"
-  },
-  {
-    "name": "የፀጉር ስራ (Hair Treatment)",
-    "category": "Hair",
-    "price": "200 - 2000 ETB",
-    "image": "",
-    "description": "★ ቀበ እስቴሪክስ የፊስ ሲሆን 800 ብር\n★ ቀበ እስቴሪክስ ክንድ ከሆን 1300 ብር\n★ እስቴሪክስ መጠቀሚያ 500 ብር\n★ የፊት ትሪትመንት 300 ብር\n★ መታጠብ ብቻ 200 ብር\n★ ትሪትመንት ተቀብቶ ማጠብ 300 ብር\n★ ካስክ 300 ብር\n★ ላብላብ 350 ብር\n★ ፔንታር በጎን 500 ብር\n★ ታብክ በጎን 500 ብር\n★ ጊብ በጎን 500 ብር\n★ በካራማራ ጊብ 600 ብር\n★ በካራማራ ታብክ 600 ብር\n★ በካራማራ ፔንታር 600 ብር\n★ ሲንቴቲክ 700 ብር\n★ ፖንቲክ በጎን 1000 ብር\n★ ፖንቲክ በሚግ 1600 ብር\n★ ፖንቲክ ሙሉ 1300 ብር\n★ ስፍት ስግስግ 900 ብር\n★ ድርሚክ ስፍት 800 ብር\n★ ግማሽ ስፍት 500 ብር\n★ ሽርጥ በጎን 500 ብር\n★ የከጀት ሽርጥ 400 ብር\n★ ቀማኝ አከባቢ 1500 ብር\n★ የፕሮግሬም ሽርጥ 2000 ብር\n★ መፈስንግ 1000 - 1500 ብር\n★ ትዊስት በጎን 600 ብር\n★ እስቲል መጠቀሚያ 800 ብር\n★ ትዊስት በሚግ 350 ብር\n★ ፌረዝ 350 ብር\n★ ሽርጥ በሚግ 300 ብር\n★ ቀጭንጭር በሚግ 300 ብር\n★ ሽርጥ በ1 ሚግ 350 ብር\n★ ሽርጥ 1 ሚግ ብቻ 600 ብር\n★ አከባቢ 1300 ብር"
-  },
-  {
-    "name": "የፀጉር ቀለም (Hair Color)",
-    "category": "Hair Color",
-    "price": "300 - 12000 ETB",
-    "image": "",
-    "description": "★ ሙሉ ቀለም 6000 - 12000 ብር\n★ ሂላይት 5000 - 10000 ብር\n★ ነጭ ስር ነጮት ብቻ 1500 - 3500 ብር\n★ ጥቁር ቀለም 1500 - 3500 ብር\n★ ፍሮት ቀለም 300 ብር\n★ ፀጉር ከ3000 - 6000 ብር"
-  },
-  {
-    "name": "ጥፍር (Nails / Gel)",
-    "category": "Nails",
-    "price": "200 - 2000 ETB",
-    "image": "",
-    "description": "★ መካነት ጄል 1500 ብር\n★ ከጥፍር ጥፍር 1100 ብር\n★ ሽካክ 500 ብር\n★ ድርሚክ ጥፍር ቀለም 200 ብር\n★ ጄል በሽካክ 1100 ብር\n★ ጄል በቀዋን 600 ብር\n★ ጄል በድርሚክ ጥፍር ቀለም 1000 ብር\n★ ከጥፍር በድርሚክ ጥፍር ቀለም 700 ብር\n★ አከርካሪ 2000 ብር\n★ ጄል ጥፍር መስከፍ 250 ብር\n★ ድርሚክ መስከፍ 200 ብር"
-  },
-  {
-    "name": "አይን (Eyelashes)",
-    "category": "Eyelashes",
-    "price": "200 - 2000 ETB",
-    "image": "",
-    "description": "★ 1 በ1 ትክክ 2000 ብር\n★ 3 በ1 ትክክ 1200 ብር\n★ አይን ጌጄዮ 600 ብር\n★ አይን መከፈት ብቻ 200 ብር"
-  },
-  {
-    "name": "ሜካፕ (Makeup)",
-    "category": "Makeup",
-    "price": "2500 - 8000 ETB",
-    "image": "",
-    "description": "★ ቀካክ የእጅ ሜካፕ 2500 - 3000 ብር\n★ ብርዳታ አክ 4000 ብር\n★ እግቤር ብርዳታ አክ 5000 - 6000 ብር\n★ የሰርግ ሜካፕ 7000 - 8000 ብር\n★ የቅርታት 3000 ብር"
+  am: {
+    home: "መነሻ", menu: "አገልግሎቶች", gallery: "ፎቶዎች", contact: "አድራሻ", about: "ስለ እኛ",
+    bookNow: "ይያዙ", bookVisit: "ቀጠሮ ይያዙ", bookService: "ይህን አገልግሎት ይያዙ",
+    sendBooking: "ቀጠሮ ላክ", close: "ዝጋ", ourServices: "የእኛ አገልግሎቶች",
+    loading: "በመጫን ላይ...", noServices: "አገልግሎቶች በቅርቡ ይመጣሉ።", tapDetails: "ዝርዝር ለማየት ይንኩ →",
+    service: "አገልግሎት", date: "ቀን", name: "ስም", preferredTime: "የሚመርጡት ሰዓት",
+    morning: "ጠዋት", afternoon: "ከሰዓት", evening: "ማታ", flexible: "ተለዋዋጭ",
+    notes: "ማስታወሻ", chooseService: "አገልግሎት ይምረጡ", notSure: "አላውቅም",
+    bookSaved: "ቀጠሮ ተመዝግቧል።", openTelegram: "ቴሌግራም ይክፈቱ",
+    couldNotSend: "ቀጠሮ መላክ አልተቻለም። እባክዎ ደግመው ይሞክሩ ወይም 011-639-47-20 ይደውሉ።",
+    couldNotLoad: "አገልግሎቶችን መጫን አልተቻለም። እባክዎ ደግመው ይሞክሩ።",
+    address: "ከገርጂ ፖሊስ ጣቢያ ፊት ለፊት፣ ፓልም የእንግዳ ማረፊያ 1ኛ ፎቅ",
+    call: "ይደውሉ", directions: "አቅጣጫ ያግኙ", telegram: "ቴሌግራም"
   }
-]
+};
+
+window.KEDY_SERVICE_EN = {
+  "ሞሮኮ ባዝ (ተልከሽ ሞሮኮ እስፔሻል)": {
+    name: "Moroccan Bath (Tilkish Special)",
+    category: "Moroccan Bath",
+    description: "★ Tilkish Moroccan Special\n\nIncluded:\n• Full body: foot scrub, body lotion, body treatment, massage and body wrapping\n• Hair styling & hair treatment\n• Fresh juice refreshment\n• Free gift: nail polish\n\nNatural ingredients:\n• Basics: honey, yogurt and Moroccan clay\n• Softening & cleansing: roasted coffee, lentil flour and rice ingredients\n• Healthy skin: black cumin\n\nFacial treatment:\n• Facial scrub\n• Chocolate mask"
+  },
+  "እስፔሻል ሞሮኮ": {
+    name: "Special Moroccan Bath",
+    category: "Moroccan Bath",
+    description: "★ Special Moroccan Bath\n\nIncluded:\n• Body parts: foot scrub, body lotion, body treatment, massage and body wrapping\n• Refreshment: fresh juice\n• Free gift: nail polish\n\nNatural ingredients:\n• Honey, roasted coffee, banana, yogurt, black cumin, Moroccan clay, lentil and rice ingredients\n\nFacial treatment:\n• Facial scrub\n• Chocolate mask"
+  },
+  "እስፔሻል ፕረሚየም ሞሮኮ": {
+    name: "Special Premium Moroccan Bath",
+    category: "Moroccan Bath",
+    description: "• Services: foot scrub, body treatment, professional massage, body wrapping and fresh juice\n• Ingredients: premium fruit roasted coffee, banana, black cumin, Moroccan clay, lentil flour and rice ingredients\n• Includes: full facial treatment and full body wrap care"
+  },
+  "ደትክስ ሞሮኮ": {
+    name: "Detox Moroccan Bath",
+    category: "Moroccan Bath",
+    description: "• Services: foot scrub, body treatment, massage, body wrapping and fresh juice\n• Ingredients: Moroccan clay, roasted coffee, banana, black cumin and rice ingredients\n• Includes: full facial treatment"
+  },
+  "ስታንዳርድ ትኩስ ሞሮኮ": {
+    name: "Standard Fresh Moroccan Bath",
+    category: "Moroccan Bath",
+    description: "• Services: body scrub, massage, body wrapping and fresh juice\n• Ingredients: roasted coffee, banana and lentil flour\n• Includes: full facial treatment"
+  },
+  "እስፕሪንግ ሞሮኮ": {
+    name: "Spring Moroccan Bath",
+    category: "Moroccan Bath",
+    description: "• Services: body treatment and body wrapping\n• Ingredients: lentil, rice, coffee and warm hand massage care\n• Includes: full facial treatment"
+  },
+  "ቤዚክ ሞሮኮ": {
+    name: "Basic Moroccan Bath",
+    category: "Moroccan Bath",
+    description: "• Ingredients: rice, banana and lentil body treatment\n• Includes: full facial treatment"
+  },
+  "ድርሚክ ሞሮኮ": {
+    name: "Classic Moroccan Bath",
+    category: "Moroccan Bath",
+    description: "• Standard facial and body treatment"
+  },
+  "ድርሚክ እስቴሪክስ": {
+    name: "Classic Steam",
+    category: "Body & Spa",
+    description: "★ 1200 ETB"
+  },
+  "እስፔሻል እስቴሪክስ": {
+    name: "Special Steam",
+    category: "Body & Spa",
+    description: "★ With facial steam treatment\nIncludes aromatherapy shower gel"
+  },
+  "ሙሉ ሰውነት ማሳጅ (Full Body Massage)": {
+    name: "Full Body Massage",
+    category: "Massage",
+    description: "★ Deep tissue massage 1:30 hr — 2000 ETB\n★ Swedish massage 45 min — 1500 ETB\n★ Back massage 30 min — 1200 ETB\n★ Facial massage 20 min — 600 ETB\n★ Head massage 40 min — 600 ETB\n★ Foot massage 40 min — 600 ETB"
+  },
+  "እጅ መታጠቢያ (Hand Care)": {
+    name: "Hand Care",
+    category: "Hand & Foot",
+    description: "★ Classic 500 ETB\n★ Special classic with nail polish & massage 700 ETB"
+  },
+  "እግር መታጠቢያ (Foot Bath)": {
+    name: "Foot Bath",
+    category: "Hand & Foot",
+    description: "★ Classic foot bath 800 ETB\n★ Special foot bath 1000 ETB\n★ V.I.P. special foot bath 1500 ETB\n★ Deep V.I.P. special foot bath 2000 ETB\n✦ Back hand massage\n✦ Juice\n✦ Honey and milk\n✦ Includes classic nail polish"
+  },
+  "ምንጭ (Manicure & Pedicure)": {
+    name: "Manicure & Pedicure",
+    category: "Nails",
+    description: "★ Full hand 1200 ETB\n★ Full manicure/pedicure 4500 ETB\n★ Basic manicure 2500 ETB\n★ Full foot 2000 ETB\n★ Half foot 1200 ETB\n★ Finger nail shape 500 ETB\n★ Nail polish 400 ETB\n★ Nail polish removal 150 ETB\n★ Nail design 250 ETB"
+  },
+  "የጎን ትሪትመንት (Body Scrub & Care)": {
+    name: "Body Scrub & Care",
+    category: "Body & Spa",
+    description: "★ Body scrub, full body lotion 800 ETB\n★ Special body scrub, coconut oil, body lotion, steam and sauna 1500 ETB\n★ V.I.P. body scrub with facial treatment, head massage (25 min), natural oils, banana, yogurt, steam, oil and full body lotion 2000 ETB"
+  },
+  "የፀጉር ስራ (Hair Treatment)": {
+    name: "Hair Treatment & Styling",
+    category: "Hair",
+    description: "★ Hair treatment & wash 800 ETB\n★ Hair treatment & blow dry 1300 ETB\n★ Hair treatment product 500 ETB\n★ Facial treatment 300 ETB\n★ Hair wash only 200 ETB\n★ Treatment & wash 300 ETB\n★ Comb 300 ETB\n★ Braids 350 ETB\n★ Ponytail 500 ETB\n★ Twist 500 ETB\n★ Bob 500 ETB\n★ Curly bob 600 ETB\n★ Curly twist 600 ETB\n★ Curly ponytail 600 ETB\n★ Synthetic 700 ETB\n★ Ponytail 1000 ETB\n★ Ponytail 1600 ETB\n★ Full ponytail 1300 ETB\n★ Hair cut 900 ETB\n★ Classic cut 800 ETB\n★ Half cut 500 ETB\n★ Shurit 500 ETB\n★ Dread twist 400 ETB\n★ Braiding 1500 ETB\n★ Program twist 2000 ETB\n★ Perm 1000–1500 ETB\n★ Twist 600 ETB\n★ Style 800 ETB\n★ Twist 350 ETB\n★ Frizz 350 ETB\n★ Twist 300 ETB\n★ Thin braid 300 ETB\n★ Twist 350 ETB\n★ Single twist 600 ETB\n★ Braiding 1300 ETB"
+  },
+  "የፀጉር ቀለም (Hair Color)": {
+    name: "Hair Color",
+    category: "Hair Color",
+    description: "★ Full color 6000–12000 ETB\n★ Highlights 5000–10000 ETB\n★ Roots only 1500–3500 ETB\n★ Dark color 1500–3500 ETB\n★ Front color 300 ETB\n★ Hair 3000–6000 ETB"
+  },
+  "ጥፍር (Nails / Gel)": {
+    name: "Nails / Gel",
+    category: "Nails",
+    description: "★ Gel manicure 1500 ETB\n★ Nail extension 1100 ETB\n★ Shape 500 ETB\n★ Classic nail polish 200 ETB\n★ Gel shape 1100 ETB\n★ Gel overlay 600 ETB\n★ Gel with classic polish 1000 ETB\n★ Gel overlay with classic polish 700 ETB\n★ Acrylic 2000 ETB\n★ Gel nail removal 250 ETB\n★ Classic removal 200 ETB"
+  },
+  "አይን (Eyelashes)": {
+    name: "Eyelashes",
+    category: "Eyelashes",
+    description: "★ 1 by 1 lash 2000 ETB\n★ 3 by 1 lash 1200 ETB\n★ Eyelash lift 600 ETB\n★ Eyelash opening only 200 ETB"
+  },
+  "ሜካፕ (Makeup)": {
+    name: "Makeup",
+    category: "Makeup",
+    description: "★ Bridal/full makeup 2500–3000 ETB\n★ Graduation makeup 4000 ETB\n★ VIP graduation makeup 5000–6000 ETB\n★ Wedding makeup 7000–8000 ETB\n★ Photoshoot makeup 3000 ETB"
+  }
+};
