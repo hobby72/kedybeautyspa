@@ -15,7 +15,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Kedy Beauty Salon & Spa">
   <meta property="og:description" content="A House to Glamor. Premium beauty and spa treatments. Book via Telegram or Call.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff2a85'/%3E%3Cstop offset='1' stop-color='%23b026ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23050505'/%3E%3Ctext x='32' y='44' font-size='36' font-family='Georgia,serif' font-weight='700' text-anchor='middle' fill='url(%23g)'%3EK%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" href="https://res.cloudinary.com/zurqqtid/image/upload/w_64,h_64,c_fill,f_png/v1797954151/kedy-beauty-logo.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,6 +50,7 @@
       .splash { display: none; }
     </style>
   </noscript>
+<style>.lang-btn{background:transparent;border:1px solid #ff2a85;color:#ff2a85;border-radius:50px;padding:6px 12px;font:600 12px Poppins,sans-serif;cursor:pointer;white-space:nowrap}.social{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0}</style>
 </head>
 
 <body data-page="about">
@@ -68,20 +69,17 @@
   <header class="topbar" id="topbar">
     <div class="container bar">
       <a class="brand" href="/index.html" aria-label="Kedy Beauty Salon and Spa, home">
-        <span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg></span>
-        <span>
-          <span class="brand-name" style="display:block">KEDY</span>
-          <span class="brand-sub" style="display:block">Beauty Salon &amp; Spa</span>
-        </span>
+        <span class="logo"><img src="https://res.cloudinary.com/zurqqtid/image/upload/v1797954151/kedy-beauty-logo.png" alt="" width="34" height="34" style="width:34px;height:34px;border-radius:50%;object-fit:cover"></span>
+        <span class="brand-name">Kedy Beauty</span>
       </a>
       <nav class="links" aria-label="Primary">
-        <a href="/index.html" data-nav="home">Home</a>
-        <a href="/services.html" data-nav="services">Services</a>
-        <a href="/gallery.html" data-nav="gallery">Gallery</a>
-        <a href="/contact.html" data-nav="contact">Contact</a>
-        <a href="/about.html" data-nav="about" class="is-active" aria-current="page">About</a>
+        <a href="/index.html" data-nav="home"><span data-i18n="home">Home</span></a>
+        <a href="/services.html" data-nav="services"><span data-i18n="menu">Services</span></a>
+        <a href="/gallery.html" data-nav="gallery"><span data-i18n="gallery">Gallery</span></a>
+        <a href="/contact.html" data-nav="contact"><span data-i18n="contact">Contact</span></a>
+        <a href="/about.html" data-nav="about" class="is-active" aria-current="page"><span data-i18n="about">About</span></a>
       </nav>
-      <button type="button" class="btn btn-primary btn-sm cta-desktop" data-book><i class="fa-brands fa-telegram" aria-hidden="true"></i> Book Now</button>
+      <div style="display:flex;align-items:center;gap:10px"><button type="button" class="lang-btn" id="langToggle">EN | አማ</button><button type="button" class="btn btn-primary btn-sm cta-desktop" data-book><i class="fa-brands fa-telegram" aria-hidden="true"></i> <span data-i18n="bookNow">Book Now</span></button></div>
     </div>
   </header>
 
@@ -89,11 +87,13 @@
     <section class="view active" data-view="about" aria-label="About">
       <div class="container narrow">
         <header class="page-head">
-          <span class="eyebrow">About</span>
+          <span class="eyebrow" data-i18n="about">About</span>
           <h2>Kedy Beauty</h2>
           <div class="rule"></div>
           <p style="margin-top:16px">Kedy Beauty Salon &amp; Spa is a house to glamor, in front of Gerji police station, Palm guest house 1st floor.</p>
         </header>
+        <p style="text-align:center;font:italic 24px var(--serif);margin-bottom:12px">A House to Glamor</p>
+        <p style="text-align:center;margin-bottom:24px">Hair, spa and nail care in Gerji, Addis Ababa. Come in, relax, and leave looking and feeling your best.</p>
         <article class="card quote-card">
           <blockquote>&ldquo;Everyone is beautiful, we just make it obvious!&rdquo;</blockquote>
           <div class="quote-actions">
@@ -109,15 +109,12 @@
   <footer class="footer">
     <div class="container">
       <a class="brand" href="/index.html">
-        <span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg></span>
-        <span style="text-align:left">
-          <span class="brand-name" style="display:block">KEDY</span>
-          <span class="brand-sub" style="display:block">Beauty Salon &amp; Spa</span>
-        </span>
+        <span class="logo"><img src="https://res.cloudinary.com/zurqqtid/image/upload/v1797954151/kedy-beauty-logo.png" alt="" width="34" height="34" style="width:34px;height:34px;border-radius:50%;object-fit:cover"></span>
+        <span class="brand-name">Kedy Beauty</span>
       </a>
       <p class="muted" style="font-size:14px;font-family:var(--serif);font-style:italic">A House to Glamor.</p>
       <nav aria-label="Footer">
-        <a href="/index.html">Home</a><a href="/services.html">Services</a><a href="/gallery.html">Gallery</a><a href="/contact.html">Contact</a><a href="/about.html">About</a>
+        <a href="/index.html"><span data-i18n="home">Home</span></a><a href="/services.html"><span data-i18n="menu">Services</span></a><a href="/gallery.html"><span data-i18n="gallery">Gallery</span></a><a href="/contact.html"><span data-i18n="contact">Contact</span></a><a href="/about.html"><span data-i18n="about">About</span></a>
       </nav>
       <small>&copy; <span id="year">2025</span> Kedy Beauty Salon &amp; Spa. All rights reserved.</small>
     </div>
@@ -125,11 +122,11 @@
 
   <!-- Mobile tab bar (FIXED) -->
   <nav class="tabbar" aria-label="Main">
-    <a class="tab" href="/index.html" data-nav="home"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Home</span></a>
-    <a class="tab" href="/services.html" data-nav="services"><i class="fa-solid fa-spa" aria-hidden="true"></i><span>Menu</span></a>
+    <a class="tab" href="/index.html" data-nav="home"><i class="fa-solid fa-house" aria-hidden="true"></i><span data-i18n="home">Home</span></a>
+    <a class="tab" href="/services.html" data-nav="services"><i class="fa-solid fa-spa" aria-hidden="true"></i><span data-i18n="menu">Menu</span></a>
     <button type="button" class="tab-book" data-book aria-label="Book an appointment"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i></button>
-    <a class="tab" href="/gallery.html" data-nav="gallery"><i class="fa-regular fa-images" aria-hidden="true"></i><span>Gallery</span></a>
-    <a class="tab" href="/contact.html" data-nav="contact"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Contact</span></a>
+    <a class="tab" href="/gallery.html" data-nav="gallery"><i class="fa-regular fa-images" aria-hidden="true"></i><span data-i18n="gallery">Gallery</span></a>
+    <a class="tab" href="/contact.html" data-nav="contact"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span data-i18n="contact">Contact</span></a>
   </nav>
 
   <!-- Booking sheet -->
@@ -139,40 +136,40 @@
       <div class="grabber" aria-hidden="true"></div>
       <div class="sheet-head">
         <div>
-          <h3 id="sheet-title">Book an Appointment</h3>
+          <h3 id="sheet-title"><span data-i18n="bookVisit">Book an Appointment</span></h3>
           <p>Choose your details and we will open Telegram with your message ready to send.</p>
         </div>
         <button type="button" class="icon-btn" data-close aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
       </div>
       <form class="form" id="book-form" novalidate>
         <div class="field">
-          <label for="f-service">Service</label>
+          <label for="f-service"><span data-i18n="service">Service</span></label>
           <select class="input" id="f-service" name="service"></select>
         </div>
         <div class="two">
           <div class="field">
-            <label for="f-date">Preferred date</label>
+            <label for="f-date"><span data-i18n="date">Preferred date</span></label>
             <input class="input" type="date" id="f-date" name="date">
           </div>
           <div class="field">
-            <label for="f-name">Your name</label>
+            <label for="f-name"><span data-i18n="name">Your name</span></label>
             <input class="input" type="text" id="f-name" name="name" placeholder="Your name" autocomplete="name" autocapitalize="words">
           </div>
         </div>
         <div class="field" role="radiogroup" aria-labelledby="time-lbl">
-          <span class="lbl" id="time-lbl">Preferred time</span>
+          <span class="lbl" id="time-lbl"><span data-i18n="preferredTime">Preferred time</span></span>
           <div class="chips">
-            <label class="chip"><input type="radio" name="time" value="Morning"><span>Morning</span></label>
-            <label class="chip"><input type="radio" name="time" value="Afternoon"><span>Afternoon</span></label>
-            <label class="chip"><input type="radio" name="time" value="Evening"><span>Evening</span></label>
-            <label class="chip"><input type="radio" name="time" value="Flexible" checked><span>Flexible</span></label>
+            <label class="chip"><input type="radio" name="time" value="Morning"><span data-i18n="morning">Morning</span></label>
+            <label class="chip"><input type="radio" name="time" value="Afternoon"><span data-i18n="afternoon">Afternoon</span></label>
+            <label class="chip"><input type="radio" name="time" value="Evening"><span data-i18n="evening">Evening</span></label>
+            <label class="chip"><input type="radio" name="time" value="Flexible" checked><span data-i18n="flexible">Flexible</span></label>
           </div>
         </div>
         <div class="field">
-          <label for="f-notes">Notes (optional)</label>
+          <label for="f-notes"><span data-i18n="notes">Notes (optional)</span></label>
           <textarea class="input" id="f-notes" name="notes" placeholder="Anything we should know?"></textarea>
         </div>
-        <button type="submit" class="btn btn-primary btn-block"><i class="fa-brands fa-telegram" aria-hidden="true"></i> Send on Telegram</button>
+        <button type="submit" class="btn btn-primary btn-block"><i class="fa-brands fa-telegram" aria-hidden="true"></i> <span data-i18n="sendBooking">Send on Telegram</span></button>
         <p class="fine">Prefer to talk? <a href="tel:+251116394720">Call 011-639-47-20</a></p>
       </form>
     </div>
@@ -180,6 +177,33 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span id="toast-text"></span></div>
 
+  <script src="/i18n.js"></script>
   <script src="/app.js"></script>
+  <script>
+  (()=>{
+    const btn=document.getElementById('langToggle');
+    const get=()=>{try{return localStorage.getItem('kedyLang')||'en'}catch(e){return 'en'}};
+    let lang=get();
+    function apply(){
+      btn.textContent=lang==='en'?'EN | አማ':'አማ | EN';
+      document.documentElement.lang=lang;
+      document.querySelectorAll('[data-i18n]').forEach(el=>{
+        const v=window.KEDY_I18N?.[lang]?.[el.dataset.i18n]||window.KEDY_I18N?.en?.[el.dataset.i18n];
+        if(v)el.textContent=v;
+      });
+    }
+    btn.addEventListener('click',()=>{
+      lang=lang==='en'?'am':'en';
+      try{localStorage.setItem('kedyLang',lang)}catch(e){}
+      apply();
+    });
+    const grid=document.getElementById('gallery-grid');
+    if(grid)new MutationObserver(()=>{
+      const p=grid.querySelector('.empty');
+      if(p&&p.textContent.startsWith('Could not load')&&!p.dataset.i18n){p.dataset.i18n='couldNotLoad';apply();}
+    }).observe(grid,{childList:true});
+    apply();
+  })();
+  </script>
 </body>
 </html>
