@@ -37,11 +37,11 @@
       "addressLocality": "Addis Ababa",
       "addressCountry": "ET"
     },
-    "sameAs": ["https://t.me/KedyBeautyAdmin"]
+    "sameAs": ["https://t.me/KedyBeautyAdmin", "https://www.tiktok.com/@kedybeautysalonandspa"]
   }
   </script>
   <link rel="manifest" href="/manifest.json">
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff2a85'/%3E%3Cstop offset='1' stop-color='%23b026ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23050505'/%3E%3Ctext x='32' y='44' font-size='36' font-family='Georgia,serif' font-weight='700' text-anchor='middle' fill='url(%23g)'%3EK%3C/text%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="https://res.cloudinary.com/zurqqtid/image/upload/w_192,h_192,c_fill,f_png/v1797954151/kedy-beauty-logo.png">
   <link rel="stylesheet" href="/style.css">
   <noscript>
     <style>
@@ -58,7 +58,7 @@
 
   <!-- Splash -->
   <div class="splash" id="splash" aria-hidden="true">
-    <div class="logo lg splash-logo"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg></div>
+    <div class="logo lg splash-logo"><img src="https://res.cloudinary.com/zurqqtid/image/upload/v1797954151/kedy-beauty-logo.png" alt="Kedy Beauty" style="width:100%;height:100%;object-fit:cover;border-radius:50%"></div>
     <p class="splash-name">KEDY</p>
     <p class="splash-sub">Beauty Salon &amp; Spa</p>
   </div>
@@ -137,8 +137,17 @@
             <button type="button" class="btn btn-ghost" data-share><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Share Kedy Beauty</button>
           </div>
         </article>
-        <div class="social"><a class="btn btn-ghost" href="#" data-todo="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram</a><a class="btn btn-ghost" href="https://www.tiktok.com/@kedybeutysalonandspa" target="_blank" rel="noopener"><i class="fa-brands fa-tiktok" aria-hidden="true"></i> TikTok</a><a class="btn btn-ghost" href="#" data-todo="Facebook"><i class="fa-brands fa-facebook" aria-hidden="true"></i> Facebook</a></div>
-        <a class="link-more about-link" href="/about.html">About Kedy Beauty <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+
+        <p class="eyebrow" style="text-align:center;margin:26px 0 16px">Connect with us</p>
+        <div class="socials">
+          <a class="social" href="https://www.tiktok.com/@kedybeautysalonandspa/video/7721063556380101940" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok" style="color:#fff"></i></a>
+          <a class="social" href="https://t.me/KedyBeautyAdmin" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa-brands fa-telegram" style="color:#229ED9"></i></a>
+          <a class="social" href="https://www.google.com/maps/search/?api=1&query=Palm%20Guest%20House%20Gerji%20Addis%20Ababa" target="_blank" rel="noopener" aria-label="Find us on the map"><i class="fa-solid fa-location-dot" style="color:#4285F4"></i></a>
+        </div>
+
+        <div style="text-align:center;margin-top:18px">
+          <a class="link-more about-link" href="/about.html">About Kedy Beauty <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
       </div>
     </section>
   </main>
@@ -235,11 +244,6 @@
       try{localStorage.setItem('kedyLang',lang)}catch(e){}
       apply();
     });
-    const grid=document.getElementById('gallery-grid');
-    if(grid)new MutationObserver(()=>{
-      const p=grid.querySelector('.empty');
-      if(p&&p.textContent.startsWith('Could not load')&&!p.dataset.i18n){p.dataset.i18n='couldNotLoad';apply();}
-    }).observe(grid,{childList:true});
     apply();
   })();
   </script>
