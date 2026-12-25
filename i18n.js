@@ -29,11 +29,12 @@ window.KEDY_I18N = {
   }
 };
 
+// English titles & descriptions for the seeded Amharic services
 window.KEDY_SERVICE_EN = {
   "ሞሮኮ ባዝ (ተልከሽ ሞሮኮ እስፔሻል)": {
     name: "Moroccan Bath (Tilkish Special)",
     category: "Moroccan Bath",
-    description: "★ Tilkish Moroccan Special\n\nIncluded:\n• Full body: foot scrub, body lotion, body treatment, massage and body wrapping\n• Refreshment: fresh juice\n• Free gift: nail polish\n\nNatural ingredients:\n• Basics: honey, yogurt and Moroccan clay\n• Softening & cleansing: roasted coffee, lentil flour and rice ingredients\n• Healthy skin: black cumin\n\nFacial treatment:\n• Facial scrub\n• Chocolate mask"
+    description: "★ Tilkish Moroccan Special\n\nIncluded:\n• Full body: foot scrub, body lotion, body treatment, massage and body wrapping\n• Hair styling & hair treatment\n• Refreshment: fresh juice\n• Free gift: nail polish\n\nNatural ingredients:\n• Basics: honey, yogurt and Moroccan clay\n• Softening & cleansing: roasted coffee, lentil flour and rice ingredients\n• Healthy skin: black cumin\n\nFacial treatment:\n• Facial scrub\n• Chocolate mask"
   },
   "እስፔሻል ሞሮኮ": {
     name: "Special Moroccan Bath",
